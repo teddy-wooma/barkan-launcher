@@ -672,7 +672,7 @@ async function ensureServerEntry(directory, address, quickPlayAddress) {
 ipcMain.handle('syncMods', async (event, options) => {
     launchLogSection('모드 동기화')
     launchLog('MODS', '요청 : ' + JSON.stringify(options))
-    const { directory, disabledUrls, serverAddress, quickPlayAddress } = options || {}
+    const { directory, disabledUrls, serverAddress, quickPlayAddress, minecraftVersion } = options || {}
 
     let lock
     try {
@@ -688,6 +688,17 @@ ipcMain.handle('syncMods', async (event, options) => {
         userAgent: launcherUserAgent(),
         log: message => console.log(`[Mods] ${message}`)
     })
+    if (result.ok) {
+        try {
+            const bundled = require('./app/assets/js/aurorabundle').installForLaunch({ gameDir: directory, minecraftVersion })
+            result.items.push({ name: '바르칸 오로라 하늘', slug: 'barkan-aurora-bundle', required: true,
+                status: 'installed', fileName: path.basename(bundled.file), version: bundled.version })
+        } catch (err) {
+            // 오로라 하늘은 보기 전용이다. 설치가 안 돼도 게임은 켜고, 하늘은 서버 커튼 오로라로 대신한다.
+            result.items.push({ name: '바르칸 오로라 하늘', slug: 'barkan-aurora-bundle', required: false,
+                status: 'failed', reason: err.message })
+        }
+    }
     result.items.forEach(item => launchLog('MODS', `${item.status} : ${item.name}${item.reason ? ' (' + item.reason + ')' : ''}`))
 
     if(typeof directory === 'string' && directory.length > 0){

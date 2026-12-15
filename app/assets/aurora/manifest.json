@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "barkan_aurora",
+  "fileName": "barkan-aurora-client-1.0.0-dev.20261206.jar",
+  "size": 13560338,
+  "sha512": "7e7e9575811dbfec75d10a3350fd9ca289cc6c7930b52caeb8e31b4b61d8e3409bd89176b3db80d9532dfd387d0bc0d4c3a73baa5e08a9c5e76f4409b87dbac1",
+  "version": "1.0.0-dev.20261206",
+  "minecraft": "1.21.11",
+  "fabricLoader": "0.19.5",
+  "protocol": 1,
+  "targetIris": "1.10.8+mc1.21.11",
+  "nativeIrisVerified": false,
+  "scope": "normal launcher bundle; local installation only, not publicly released",
+  "sourceArchive": "barkan-aurora-client-sources.zip",
+  "sourceSize": 6796642,
+  "sourceSha512": "8c7564ad3995699af41ecb2686e5c39cb076e953c23ff68ab28dda6e1469f4733bed3d6ad6fbe0bd8b0471b6a183078d91abe5c2d11ac4cac8b514c058369f15",
+  "artworkSha256": "06cd49d8d53e5855e90d657cb6aa65d1a9d08954374dce0158ef5f846e990c00",
+  "licenses": {
+    "code": "GPL-3.0-only",
+    "assets/barkan_aurora/sky_atlas.png": "CC-BY-NC-SA-4.0",
+    "scopeNotice": "aurora-notices/BARKAN-LICENSE-MAP.md"
+  }
+}

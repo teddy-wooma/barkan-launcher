@@ -28,6 +28,7 @@ publish:
   releaseType: release
 
 files:
+  - '**/*'
   - '!{dist,.gitignore,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
   # Development-only directories. `.npm-cache` and `.eb-cache` in particular are
   # large and must never end up inside the installer.
@@ -39,6 +40,11 @@ files:
   - '!.userdata'
   - '!_branding-original'
   - '!_private'
+  - '!.aurora-dev'
+  - '!aurora-dev-main.cjs'
+  - '!app/assets/aurora-dev'
+  # Normal launcher bundle: pinned executable, manifest, notices and editable source.
+  - 'app/assets/aurora/**'
 
 extraResources:
   - 'libraries'

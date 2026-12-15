@@ -1424,6 +1424,7 @@ async function syncRemoteMods(pb){
 
     const result = await ipcRenderer.invoke('syncMods', {
         directory: pb.gameDir,
+        minecraftVersion: pb.vanillaManifest.id,
         disabledUrls: ConfigManager.getDisabledMods(),
 
         serverAddress: pb.server.rawServer.address || null,
